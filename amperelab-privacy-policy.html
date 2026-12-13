@@ -29,8 +29,10 @@
 <p>La app lee localmente el estado de carga que expone Android (<code>BatteryManager</code> y el broadcast del sistema <code>ACTION_BATTERY_CHANGED</code>): corriente instantánea, voltaje, porcentaje de batería, temperatura y contador de carga, únicamente para mostrarlos en pantalla y calcular la potencia y energía de tus pruebas.</p>
 <h3>Historial de pruebas de carga</h3>
 <p>Cuando inicias y guardas una prueba, el nombre que le das al cargador y las métricas de esa sesión se almacenan exclusivamente en la base de datos local de tu teléfono. Si eliges «Exportar CSV», la app genera un archivo temporal en tu teléfono y abre el menú de compartir del sistema para que tú decidas dónde guardarlo o enviarlo.</p>
-<h3>Servicio en primer plano y notificaciones</h3>
-<p>Cuando pulsas «Iniciar prueba», la aplicación utiliza un servicio en primer plano con una notificación visible para poder seguir leyendo el sensor de batería mientras la pantalla está apagada hasta que detengas la prueba o desconectes el cargador.</p>
+<h3>Servicio en primer plano, notificaciones y reinicio</h3>
+<p>Cuando pulsas «Iniciar prueba», la aplicación utiliza un servicio en primer plano con una notificación visible para poder seguir leyendo el sensor de batería mientras la pantalla está apagada hasta que detengas la prueba o desconectes el cargador. También puede mostrar el recordatorio opcional al enchufar y avisos configurables de carga (nivel objetivo, temperatura alta, pérdida de carga o carga en pausa), y utiliza el permiso de inicio tras reinicio (<code>RECEIVE_BOOT_COMPLETED</code>) únicamente para mantener programados los trabajos del widget y los avisos.</p>
+<h3>App complementaria de Wear OS</h3>
+<p>Si vinculas un reloj Wear OS, los datos de carga (porcentaje de batería, potencia en vatios, temperatura y estado de la prueba activa) se sincronizan entre tu teléfono y tu reloj mediante la capa de datos de Google Play Services (Wearable Data Layer), normalmente por Bluetooth o Wi-Fi local. Cuando los dispositivos no están cerca, Wear OS puede reenviar estos datos cifrados a través de los servidores de Google para mantener el reloj al día; AmpereLab por sí misma no envía nada a ningún servidor.</p>
 
 <h2>Qué no hacemos</h2>
 <ul>
@@ -66,8 +68,10 @@
 <p>The app locally reads the charging telemetry exposed by Android (<code>BatteryManager</code> and the system <code>ACTION_BATTERY_CHANGED</code> broadcast): instantaneous current, voltage, battery level, temperature, and charge counter, solely to display them on screen and compute power and energy during your benchmark tests.</p>
 <h3>Charging test history</h3>
 <p>When you start and save a benchmark session, the charger name you enter and the session metrics are stored exclusively in the local database on your device. If you tap "Export CSV", the app generates a temporary file on your phone and opens the Android system share sheet so you can choose where to save or send it.</p>
-<h3>Foreground service and notifications</h3>
-<p>When you tap "Start test", the app runs a foreground service with an ongoing notification so it can continue sampling the battery sensor while the screen is off until you stop the test or unplug the charger.</p>
+<h3>Foreground service, notifications, and reboot</h3>
+<p>When you tap "Start test", the app runs a foreground service with an ongoing notification so it can continue sampling the battery sensor while the screen is off until you stop the test or unplug the charger. It can also display the optional plug-in reminder and configurable charge alerts (target level, high temperature, losing charge, or paused charging), and uses <code>RECEIVE_BOOT_COMPLETED</code> solely to re-register scheduled widget and alert jobs after a reboot.</p>
+<h3>Wear OS companion app</h3>
+<p>When paired with a Wear OS watch, charging readings (battery level, wattage, temperature, and active test status) are synchronized between your phone and watch using the Google Play Services Wearable Data Layer, normally over Bluetooth or local Wi-Fi. When the devices are not near each other, Wear OS may relay this data, encrypted, through Google's servers so the watch stays up to date; AmpereLab itself sends nothing to any server.</p>
 
 <h2>What we don't do</h2>
 <ul>
